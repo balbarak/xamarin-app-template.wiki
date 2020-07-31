@@ -1,10 +1,39 @@
-# Create New Page
+## Steps
 
-In order to create a new page and follow MVVM Design Pattern guides.
+In order to create a new page and follow MVVM Design Pattern.
 
 You have to do 4 things
 
-* Create `ContentPage` and make sure it inheric from 'BaseContentPage`
-* Create `ViewModel` for that page and make it inherit from `BaseViewModel`
+* Create `ContentPage` and make sure it inherit from 'BaseContentPage`
+* Create `ViewModel` for that page and make sure it inherited from `BaseViewModel`
 * Add `DI` for the `ViewModel`
 * Map `ContentPage` with `ViewModel` you have created
+
+## Example
+
+Lets assume we want to create a `ContentPage` with a name LoginPage
+
+* Create a new `ContentPage` under the `Views` Folder and name it `LoginPage`
+* Modify the code behind of the page and make it inherit from `BaseContentPage` page like below code
+```csharp
+public partial class LoginPage : BaseContentPage
+{
+    public LoginPage()
+    {
+      InitializeComponent();
+    }
+}
+```
+* Modify the `xaml` of the page by adding `local` namespace as the followings
+```xml
+<local:BaseContentPage
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:local="clr-namespace:XamarinAppTemplate"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Login Page"
+    x:Class="XamarinAppTemplate.Views.LoginPage">
+</local:BaseContentPage>
+```
