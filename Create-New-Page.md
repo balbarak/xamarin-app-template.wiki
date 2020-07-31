@@ -58,4 +58,8 @@ serviceCollections.AddTransient<LoginViewModel>();
 ```csharp            
 XamarinAppTemplateRoute.Register(typeof(LoginViewModel), typeof(LoginPage));
 ```
-`Note:` the name maybe difference based on your projct name
+`Note:` the name maybe different based on your project name
+
+Now all sets and the page is ready to be navigated to 
+
+From any `ViewModel` you can navigate to the page by calling `await _navService.GoToAsync<LoginViewModel>();`
