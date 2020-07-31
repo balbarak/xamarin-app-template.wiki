@@ -37,3 +37,25 @@ public partial class LoginPage : BaseContentPage
     x:Class="XamarinAppTemplate.Views.LoginPage">
 </local:BaseContentPage>
 ```
+
+* Create a new class called `LoginViewModel` under the folder `ViewModels` and make sure it inherited from `BaseViewModel` as followings
+```csharp
+public class LoginViewModel : BaseViewModel
+{
+   public LoginViewModel()
+   {
+
+   }
+}
+```
+
+* Add DI for the view model by modify the method `ConfigureServices` in `Startup.cs` under folder `Configurations` like below
+```csharp
+serviceCollections.AddTransient<LoginViewModel>();
+```
+
+* Map the page to the view model by modify the method `RegisterRoutes()` in `NavigationService.cs` under the folder `Services` to be like below
+```csharp            
+XamarinAppTemplateRoute.Register(typeof(LoginViewModel), typeof(LoginPage));
+```
+`Note:` the name maybe difference based on your projct name
